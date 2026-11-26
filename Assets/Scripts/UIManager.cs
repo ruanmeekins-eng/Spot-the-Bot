@@ -1,0 +1,133 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class UIManager : MonoBehaviour
+{
+    [Header("Panels")]
+    public GameObject mainMenuPanel;
+    public GameObject difficultyPanel;
+    public GameObject gameplayPanel;
+    public GameObject resultsPanel;
+    public GameObject previousScoresPanel;
+
+    [Header("Gameplay Images")]
+    public Image leftImage;
+    public Image rightImage;
+
+    [Header("Gameplay Buttons")]
+    public Button leftImageButton;
+    public Button rightImageButton;
+
+    [Header("Gameplay Text")]
+    public TMP_Text roundText;
+    public TMP_Text requestText;
+    public TMP_Text feedbackText;
+
+    [Header("Results")]
+    public TMP_Text resultsText;
+
+    private void Start()
+    {
+        ShowMainMenu();
+    }
+
+    // PANEL NAVIGATION
+
+    private void HideAllPanels()
+    {
+        mainMenuPanel.SetActive(false);
+        difficultyPanel.SetActive(false);
+        gameplayPanel.SetActive(false);
+        resultsPanel.SetActive(false);
+        previousScoresPanel.SetActive(false);
+    }
+
+    public void ShowMainMenu()
+    {
+        HideAllPanels();
+        mainMenuPanel.SetActive(true);
+    }
+
+    public void ShowDifficulty()
+    {
+        HideAllPanels();
+        difficultyPanel.SetActive(true);
+    }
+
+    public void ShowGameplay()
+    {
+        HideAllPanels();
+        gameplayPanel.SetActive(true);
+    }
+
+    public void ShowResults()
+    {
+        HideAllPanels();
+        resultsPanel.SetActive(true);
+    }
+
+    public void ShowPreviousScores()
+    {
+        HideAllPanels();
+        previousScoresPanel.SetActive(true);
+    }
+
+    // GAMEPLAY UI
+
+    public void DisplayImages(Sprite left, Sprite right)
+    {
+        leftImage.sprite = left;
+        rightImage.sprite = right;
+    }
+
+    public void UpdateRound(int current, int total)
+    {
+        roundText.text = "Round: " + current + "/" + total;
+    }
+
+    public void DisplayRequest(bool wantsAI)
+    {
+        if (wantsAI)
+        {
+            requestText.text =
+                "Select the AI-generated image!";
+        }
+        else
+        {
+            requestText.text =
+                "Select the human-made image!";
+        }
+    }
+
+    public void ShowFeedback(bool correct)
+    {
+        if (correct)
+        {
+            feedbackText.text = "Correct!";
+            feedbackText.color = Color.green;
+        }
+        else
+        {
+            feedbackText.text = "Incorrect!";
+            feedbackText.color = Color.red;
+        }
+    }
+
+    public void ClearFeedback()
+    {
+        feedbackText.text = "";
+    }
+
+    public void SetImageButtonsInteractable(bool value)
+    {
+        leftImageButton.interactable = value;
+        rightImageButton.interactable = value;
+    }
+
+    public void DisplayResults(int correct, int total)
+    {
+        resultsText.text =
+            "Correct Answers: " + correct + "/" + total;
+    }
+}
