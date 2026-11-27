@@ -104,12 +104,12 @@ public class UIManager : MonoBehaviour
     {
         if (correct)
         {
-            feedbackText.text = "Correct!";
+            feedbackText.text = "Correct";
             feedbackText.color = Color.green;
         }
         else
         {
-            feedbackText.text = "Incorrect!";
+            feedbackText.text = "Incorrect";
             feedbackText.color = Color.red;
         }
     }

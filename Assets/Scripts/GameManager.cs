@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
     public int totalRounds = 6;
     public float feedbackDuration = 2f;
 
+    public AudioSource correctAnswerSound;
+    public AudioSource incorrectAnswerSound;
+
     public GameState CurrentState { get; private set; }
         = GameState.MainMenu;
 
@@ -106,6 +109,11 @@ public class GameManager : MonoBehaviour
         if (correct)
         {
             correctAnswers++;
+            correctAnswerSound.Play();
+            
+        }
+        else{
+            incorrectAnswerSound.Play();
         }
 
         uiManager.ShowFeedback(correct);
