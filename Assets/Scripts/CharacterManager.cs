@@ -14,9 +14,18 @@ public class CharacterManager : MonoBehaviour
     public AudioClip humanRequestAI;
     public AudioClip humanRequestHuman;
 
+    [Header("Animators")]
+    public Animator robotAnimator;
+    public Animator humanAnimator;
+
     public bool IsRobotSpeaking { get; private set; }
 
-    // Randomly select a character and play their request
+    private void Update()
+    {
+        robotAnimator.SetBool("IsTalking", robotAudioSource.isPlaying);
+        humanAnimator.SetBool("IsTalking", humanAudioSource.isPlaying);
+    }
+
     public float PlayRequest(bool wantsAI)
     {
         StopDialogue();
@@ -53,11 +62,9 @@ public class CharacterManager : MonoBehaviour
 
         source.PlayOneShot(clip);
 
-        // Return the duration of the dialogue
         return clip.length;
     }
 
-    // Stop any currently playing dialogue
     public void StopDialogue()
     {
         if (robotAudioSource != null)
