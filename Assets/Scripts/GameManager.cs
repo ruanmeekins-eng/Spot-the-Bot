@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     [Header("Managers")]
     public ImageManager imageManager;
     public UIManager uiManager;
+    public CharacterManager characterManager;
 
     [Header("Game Settings")]
     public int totalRounds = 6;
@@ -44,37 +45,41 @@ public class GameManager : MonoBehaviour
     }
 
     private void NextRound()
+{
+    if (currentRound >= roundsThisGame)
     {
-        if (currentRound >= roundsThisGame)
-        {
-            EndGame();
-            return;
-        }
-
-        if (!imageManager.SelectImagePair())
-        {
-            EndGame();
-            return;
-        }
-
-        currentRound++;
-
-        wantsAI = Random.value < 0.5f;
-
-        uiManager.DisplayImages(
-            imageManager.LeftImage,
-            imageManager.RightImage);
-
-        uiManager.UpdateRound(
-            currentRound, roundsThisGame);
-
-        uiManager.DisplayRequest(wantsAI);
-        uiManager.ClearFeedback();
-
-        CurrentState = GameState.Playing;
-
-        uiManager.SetImageButtonsInteractable(true);
+        EndGame();
+        return;
     }
+
+    if (!imageManager.SelectImagePair())
+    {
+        EndGame();
+        return;
+    }
+
+    currentRound++;
+
+  
+    wantsAI = Random.value < 0.5f;
+
+    uiManager.DisplayImages(
+        imageManager.LeftImage,
+        imageManager.RightImage);
+
+    uiManager.UpdateRound(
+        currentRound, roundsThisGame);
+
+    uiManager.DisplayRequest(wantsAI);
+    uiManager.ClearFeedback();
+
+
+    CurrentState = GameState.CharacterSpeaking;
+
+    uiManager.SetImageButtonsInteractable(false);
+
+    StartCoroutine(PlayCharacterDialogue());
+}
 
     public void SelectLeftImage()
     {
@@ -131,9 +136,23 @@ public class GameManager : MonoBehaviour
     {
         StopAllCoroutines();
 
+        characterManager.StopDialogue();
+
         CurrentState = GameState.MainMenu;
 
         uiManager.SetImageButtonsInteractable(false);
         uiManager.ShowMainMenu();
     }
+
+    private IEnumerator PlayCharacterDialogue()
+    {
+        float duration = characterManager.PlayRequest(wantsAI);
+
+        yield return new WaitForSeconds(duration);
+
+        CurrentState = GameState.Playing;
+
+        uiManager.SetImageButtonsInteractable(true);
+    }
+
 }
