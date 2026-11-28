@@ -5,7 +5,7 @@ public class DifficultyManager : MonoBehaviour
     public Difficulty CurrentDifficulty { get; private set; }
         = Difficulty.Medium;
 
-    public float RoundTime { get; private set; } = 15f;
+    public float RoundTime { get; private set; } = 10f;
     public int MaxPoints { get; private set; } = 150;
     public int MinPoints { get; private set; } = 50;
     public int IncorrectPenalty { get; private set; } = 25;

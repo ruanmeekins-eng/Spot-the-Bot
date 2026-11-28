@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public ScoreManager scoreManager;
     public DifficultyManager difficultyManager;
     public HighScoreManager highScoreManager;
+    public HapticManager hapticManager;
 
     [Header("Game Settings")]
     public int totalRounds = 6;
@@ -123,6 +124,17 @@ public class GameManager : MonoBehaviour
         uiManager.SetImageButtonsInteractable(false);
 
         bool correct = selectedImageIsAI == wantsAI;
+        if (hapticManager != null)
+        {
+            if (correct)
+            {
+                hapticManager.CorrectAnswer();
+            }
+            else
+            {
+                hapticManager.IncorrectAnswer();
+            }
+        }
 
         int points;
 
@@ -189,6 +201,13 @@ public class GameManager : MonoBehaviour
         uiManager.SetImageButtonsInteractable(false);
         uiManager.ShowMainMenu();
         timerManager.StopTimer();
+
+        if (hapticManager != null)
+        {
+            hapticManager.StopVibration();
+        }
+
+
     }
 
     private IEnumerator PlayCharacterDialogue()
@@ -212,6 +231,10 @@ public class GameManager : MonoBehaviour
             return;
 
         CurrentState = GameState.ShowingFeedback;
+        if (hapticManager != null)
+        {
+            hapticManager.TimeExpired();
+        }
 
         uiManager.UpdateTimer(0);
 

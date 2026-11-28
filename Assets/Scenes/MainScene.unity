@@ -9966,7 +9966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 144a59b3649c2744381eeda01b191c04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HighScoreManager
-  maxSavedScores: 10
+  maxSavedScores: 5
 --- !u!4 &682240809
 Transform:
   m_ObjectHideFlags: 0
@@ -15094,6 +15094,7 @@ MonoBehaviour:
   scoreManager: {fileID: 1312929893}
   difficultyManager: {fileID: 1631046335}
   highScoreManager: {fileID: 682240808}
+  hapticManager: {fileID: 1576428783}
   totalRounds: 6
   feedbackDuration: 2
   roundTime: 15
@@ -22437,6 +22438,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2383820614226197507, guid: cd94a5f5b9ac62149a35fd3ab53f626e, type: 3}
   m_PrefabInstance: {fileID: 1576185906}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1576428782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1576428784}
+  - component: {fileID: 1576428783}
+  m_Layer: 0
+  m_Name: HapticManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1576428783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576428782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19ea7dc6bf35693488c318e17873ce84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HapticManager
+  correctIntensity: 0.4
+  correctDuration: 0.15
+  incorrectIntensity: 0.8
+  incorrectDuration: 0.35
+  timeoutIntensity: 0.6
+  timeoutDuration: 0.25
+--- !u!4 &1576428784
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576428782}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.84213, y: 1.47348, z: 1.13041}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1578272712
 GameObject:
   m_ObjectHideFlags: 0
@@ -24725,7 +24776,7 @@ Transform:
   m_GameObject: {fileID: 1674185967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 1.707, y: 0.52, z: 0}
+  m_LocalPosition: {x: 1, y: 0.52, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -34703,3 +34754,4 @@ SceneRoots:
   - {fileID: 1312929894}
   - {fileID: 1631046336}
   - {fileID: 682240809}
+  - {fileID: 1576428784}
