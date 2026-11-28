@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
     public GameObject gameplayPanel;
     public GameObject resultsPanel;
     public GameObject previousScoresPanel;
+    public GameObject howToPlayPanel;
 
     [Header("Managers")]
     public DifficultyManager difficultyManager;
@@ -55,6 +56,7 @@ public class UIManager : MonoBehaviour
         gameplayPanel.SetActive(false);
         resultsPanel.SetActive(false);
         previousScoresPanel.SetActive(false);
+        howToPlayPanel.SetActive(false);
     }
 
     public void ShowMainMenu()
@@ -87,6 +89,12 @@ public class UIManager : MonoBehaviour
         HideAllPanels();
         previousScoresPanel.SetActive(true);
         DisplayHighScores();
+    }
+
+    public void ShowHowToPlayPanel()
+    {
+        HideAllPanels();
+        howToPlayPanel.SetActive(true);
     }
 
     // GAMEPLAY UI
