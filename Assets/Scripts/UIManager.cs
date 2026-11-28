@@ -11,6 +11,9 @@ public class UIManager : MonoBehaviour
     public GameObject resultsPanel;
     public GameObject previousScoresPanel;
 
+    [Header("Managers")]
+    public DifficultyManager difficultyManager;
+
     [Header("Gameplay Images")]
     public Image leftImage;
     public Image rightImage;
@@ -26,6 +29,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text feedbackText;
     public TMP_Text timerText;
     public TMP_Text scoreText;
+    public TMP_Text currentDifficultyText;
 
     [Header("Results")]
     public TMP_Text resultsText;
@@ -50,6 +54,7 @@ public class UIManager : MonoBehaviour
     {
         HideAllPanels();
         mainMenuPanel.SetActive(true);
+        UpdateDifficultyText();
     }
 
     public void ShowDifficulty()
@@ -164,6 +169,46 @@ public class UIManager : MonoBehaviour
     {
         scoreText.text = "Score: " + score;
     }
+
+    public void SelectEasy()
+    {
+        difficultyManager.SetEasy();
+        ShowMainMenu();
+    }
+
+    public void SelectMedium()
+    {
+        difficultyManager.SetMedium();
+        ShowMainMenu();
+    }
+
+    public void SelectHard()
+    {
+        difficultyManager.SetHard();
+        ShowMainMenu();
+    }
+
+    public void UpdateDifficultyText()
+    {
+        currentDifficultyText.text =
+            "Difficulty: " + difficultyManager.CurrentDifficulty;
+
+        switch (difficultyManager.CurrentDifficulty)
+        {
+            case Difficulty.Easy:
+                currentDifficultyText.color = Color.green;
+                break;
+
+            case Difficulty.Medium:
+                currentDifficultyText.color = Color.yellow;
+                break;
+
+            case Difficulty.Hard:
+                currentDifficultyText.color = Color.red;
+                break;
+        }
+    }
+
 
 
 }

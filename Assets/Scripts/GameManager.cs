@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public CharacterManager characterManager;
     public TimerManager timerManager;
     public ScoreManager scoreManager;
+    public DifficultyManager difficultyManager;
 
     [Header("Game Settings")]
     public int totalRounds = 6;
@@ -29,10 +30,14 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         StopAllCoroutines();
+        ApplyDifficulty();
+        
         timerManager.ResetTimer();
         characterManager.StopDialogue();
+        
         currentRound = 0;
         correctAnswers = 0;
+        
         scoreManager.ResetScore();
         uiManager.UpdateScore(scoreManager.Score);
 
@@ -211,7 +216,19 @@ public class GameManager : MonoBehaviour
         uiManager.ShowTimeExpired(points);
 
         StartCoroutine(WaitForNextRound());
-    }   
+    } 
+
+    private void ApplyDifficulty()
+    {
+        roundTime = difficultyManager.RoundTime;
+
+        scoreManager.maxPoints = difficultyManager.MaxPoints;
+
+        scoreManager.minPoints = difficultyManager.MinPoints;
+
+        scoreManager.incorrectPenalty =
+            difficultyManager.IncorrectPenalty;
+    }  
 
 
 
