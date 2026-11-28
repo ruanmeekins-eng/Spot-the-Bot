@@ -7,10 +7,12 @@ public class GameManager : MonoBehaviour
     public ImageManager imageManager;
     public UIManager uiManager;
     public CharacterManager characterManager;
+    public TimerManager timerManager;
 
     [Header("Game Settings")]
     public int totalRounds = 6;
     public float feedbackDuration = 2f;
+    public float roundTime = 15f;
 
     public AudioSource correctAnswerSound;
     public AudioSource incorrectAnswerSound;
@@ -26,7 +28,8 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         StopAllCoroutines();
-
+        timerManager.ResetTimer();
+        characterManager.StopDialogue();
         currentRound = 0;
         correctAnswers = 0;
 
@@ -75,6 +78,8 @@ public class GameManager : MonoBehaviour
 
     uiManager.DisplayRequest(wantsAI);
     uiManager.ClearFeedback();
+    timerManager.ResetTimer();
+    uiManager.ClearTimer();
 
 
     CurrentState = GameState.CharacterSpeaking;
@@ -98,9 +103,13 @@ public class GameManager : MonoBehaviour
     private void CheckAnswer(bool selectedImageIsAI)
     {
         if (CurrentState != GameState.Playing)
-            return;
+        return;
 
         CurrentState = GameState.ShowingFeedback;
+
+        timerManager.StopTimer();
+
+        uiManager.UpdateTimer(timerManager.TimeRemaining);
 
         uiManager.SetImageButtonsInteractable(false);
 
@@ -138,6 +147,7 @@ public class GameManager : MonoBehaviour
             correctAnswers, currentRound);
 
         uiManager.ShowResults();
+        timerManager.StopTimer();
     }
 
     public void ReturnToMainMenu()
@@ -150,6 +160,7 @@ public class GameManager : MonoBehaviour
 
         uiManager.SetImageButtonsInteractable(false);
         uiManager.ShowMainMenu();
+        timerManager.StopTimer();
     }
 
     private IEnumerator PlayCharacterDialogue()
@@ -160,7 +171,48 @@ public class GameManager : MonoBehaviour
 
         CurrentState = GameState.Playing;
 
+        timerManager.StartTimer(roundTime);
+
+        uiManager.UpdateTimer(timerManager.TimeRemaining);
+
         uiManager.SetImageButtonsInteractable(true);
+    }
+
+    private void HandleTimeExpired()
+    {
+        if (CurrentState != GameState.Playing)
+            return;
+
+        CurrentState = GameState.ShowingFeedback;
+
+        uiManager.UpdateTimer(0);
+
+        uiManager.SetImageButtonsInteractable(false);
+
+        uiManager.ShowTimeExpired();
+
+        StartCoroutine(WaitForNextRound());
+    }
+
+
+
+    private void OnEnable()
+    {
+        timerManager.OnTimeExpired += HandleTimeExpired;
+    }   
+
+    private void OnDisable()
+    {
+        timerManager.OnTimeExpired -= HandleTimeExpired;
+    }
+
+    private void Update()
+    {
+        if (CurrentState == GameState.Playing)
+        {
+            uiManager.UpdateTimer(
+                timerManager.TimeRemaining);
+        }
     }
 
 }

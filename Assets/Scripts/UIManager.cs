@@ -18,6 +18,7 @@ public class UIManager : MonoBehaviour
     [Header("Gameplay Buttons")]
     public Button leftImageButton;
     public Button rightImageButton;
+    public TMP_Text timerText;
 
     [Header("Gameplay Text")]
     public TMP_Text roundText;
@@ -130,4 +131,31 @@ public class UIManager : MonoBehaviour
         resultsText.text =
             "Correct Answers: " + correct + "/" + total;
     }
+
+    // Display the remaining time
+    public void UpdateTimer(float timeRemaining)
+    {
+        timerText.text = "Time: " +
+            Mathf.CeilToInt(timeRemaining);
+
+        if (timeRemaining <= 5)
+            timerText.color = Color.red;
+        else
+            timerText.color = Color.white;
+    }
+
+    // Clear the timer during dialogue
+    public void ClearTimer()
+    {
+        timerText.text = "Time: --";
+        timerText.color = Color.white;
+    }   
+
+    public void ShowTimeExpired()
+    {
+        feedbackText.text = "Time's Up!";
+        feedbackText.color = Color.red;
+    }
+
+
 }
