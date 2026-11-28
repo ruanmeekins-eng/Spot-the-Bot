@@ -2985,7 +2985,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 189814239}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.0000019895}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2993,8 +2993,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -4, y: -65}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 0, y: -67.99999}
+  m_SizeDelta: {x: 167, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &190233977
 PrefabInstance:
@@ -13118,8 +13118,20 @@ MonoBehaviour:
   humanAudioSource: {fileID: 1654870645}
   robotRequestAI: {fileID: 8300000, guid: 3b7ea5921612341488fb0e53ac7d9126, type: 3}
   robotRequestHuman: {fileID: 8300000, guid: 51b02b489d9e69349b5e62b0449e317a, type: 3}
-  humanRequestAI: {fileID: 8300000, guid: 266c188d23f4cfc4e9588be71c06bf87, type: 3}
+  humanRequestAI: {fileID: 8300000, guid: 98c4b518305e5c546b9fdcbd69fcfb64, type: 3}
   humanRequestHuman: {fileID: 8300000, guid: 7e7616e55d6a3bf4da96a68210380d51, type: 3}
+  robotTips:
+  - {fileID: 8300000, guid: 77b08b71c97cbcc4eaa7f8bcea96189d, type: 3}
+  - {fileID: 8300000, guid: d274e10395cea5b45b3b97a81aab0ff4, type: 3}
+  - {fileID: 8300000, guid: 79bb28bf1cb4a104d871edc6a2fa06c0, type: 3}
+  - {fileID: 8300000, guid: c83800c696c648b40a8b031f761996df, type: 3}
+  - {fileID: 8300000, guid: fb0f778f21c0f3348b533953816cf443, type: 3}
+  humanTips:
+  - {fileID: 8300000, guid: adc07c0f412298e42ac9b1889212a3c9, type: 3}
+  - {fileID: 8300000, guid: ebeec1eb3fbc9c14b845c5d4fc63aa67, type: 3}
+  - {fileID: 8300000, guid: e0cca2be9caeba844b7203f9f2b8cef8, type: 3}
+  - {fileID: 8300000, guid: 5ef8e670d514e1643b04935c8ff10b23, type: 3}
+  - {fileID: 8300000, guid: 1d22705e7f167d649b59185e71b1268b, type: 3}
   robotAnimator: {fileID: 1334167533}
   humanAnimator: {fileID: 888144091}
 --- !u!4 &959956350

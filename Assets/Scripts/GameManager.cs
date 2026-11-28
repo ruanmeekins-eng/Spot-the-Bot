@@ -165,7 +165,14 @@ public class GameManager : MonoBehaviour
 
         uiManager.ShowFeedback(correct, points);
 
-        StartCoroutine(WaitForNextRound());
+        if (correct)
+        {
+            StartCoroutine(WaitForNextRound());
+        }
+        else
+        {
+            StartCoroutine(PlayTipAndContinue());
+        }
     }
 
     private IEnumerator WaitForNextRound()
@@ -258,7 +265,7 @@ public class GameManager : MonoBehaviour
 
         uiManager.ShowTimeExpired(points);
 
-        StartCoroutine(WaitForNextRound());
+        StartCoroutine(PlayTipAndContinue());
     } 
 
     private void ApplyDifficulty()
@@ -293,5 +300,23 @@ public class GameManager : MonoBehaviour
                 timerManager.TimeRemaining);
         }
     }
+
+    private IEnumerator PlayTipAndContinue()
+    {
+        // Allow the incorrect answer sound to finish
+        yield return new WaitForSeconds(0.75f);
+
+        // Play a random educational tip
+        float duration = characterManager.PlayEducationalTip();
+
+        // Wait for the character to finish speaking
+        yield return new WaitForSeconds(duration);
+
+        // Brief pause before the next round
+        yield return new WaitForSeconds(0.5f);
+
+        NextRound();
+    }
+
 
 }
