@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections.Generic;
 
 public class UIManager : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class UIManager : MonoBehaviour
 
     [Header("Managers")]
     public DifficultyManager difficultyManager;
+    public HighScoreManager highScoreManager;
 
     [Header("Gameplay Images")]
     public Image leftImage;
@@ -30,6 +32,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text timerText;
     public TMP_Text scoreText;
     public TMP_Text currentDifficultyText;
+    public TMP_Text scoresText;
 
     [Header("Results")]
     public TMP_Text resultsText;
@@ -79,6 +82,7 @@ public class UIManager : MonoBehaviour
     {
         HideAllPanels();
         previousScoresPanel.SetActive(true);
+        DisplayHighScores();
     }
 
     // GAMEPLAY UI
@@ -207,6 +211,37 @@ public class UIManager : MonoBehaviour
                 currentDifficultyText.color = Color.red;
                 break;
         }
+    }
+
+    public void DisplayHighScores()
+    {
+        List<HighScoreEntry> scores =
+            highScoreManager.GetScores();
+
+        if (scores.Count == 0)
+        {
+            scoresText.text = "No scores yet!";
+            return;
+        }
+
+        scoresText.text = "<mspace=0.6em>";
+
+        // Column headings
+        scoresText.text +=
+            $"{"Rank",-6}{"Score",-8}{"Difficulty",-12}{"Accuracy",-10}{"Date",-10}\n\n";
+
+        for (int i = 0; i < scores.Count; i++)
+        {
+            HighScoreEntry entry = scores[i];
+
+            string accuracy =
+                entry.correctAnswers + "/" + entry.totalRounds;
+
+            scoresText.text +=
+                $"{i + 1,-6}{entry.score,-8}{entry.difficulty,-12}{accuracy,-10}{entry.date,-10}\n";
+        }
+
+        scoresText.text += "</mspace>";
     }
 
 

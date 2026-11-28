@@ -14,7 +14,7 @@ public class DifficultyManager : MonoBehaviour
     {
         CurrentDifficulty = Difficulty.Easy;
 
-        RoundTime = 20f;
+        RoundTime = 15f;
         MaxPoints = 100;
         MinPoints = 50;
         IncorrectPenalty = 0;
@@ -24,7 +24,7 @@ public class DifficultyManager : MonoBehaviour
     {
         CurrentDifficulty = Difficulty.Medium;
 
-        RoundTime = 15f;
+        RoundTime = 10f;
         MaxPoints = 150;
         MinPoints = 50;
         IncorrectPenalty = 25;
@@ -34,7 +34,7 @@ public class DifficultyManager : MonoBehaviour
     {
         CurrentDifficulty = Difficulty.Hard;
 
-        RoundTime = 10f;
+        RoundTime = 5f;
         MaxPoints = 200;
         MinPoints = 50;
         IncorrectPenalty = 50;

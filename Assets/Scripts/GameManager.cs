@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public TimerManager timerManager;
     public ScoreManager scoreManager;
     public DifficultyManager difficultyManager;
+    public HighScoreManager highScoreManager;
 
     [Header("Game Settings")]
     public int totalRounds = 6;
@@ -161,6 +162,13 @@ public class GameManager : MonoBehaviour
         timerManager.StopTimer();
 
         uiManager.SetImageButtonsInteractable(false);
+
+        // Save the completed game's score
+        highScoreManager.AddScore(
+            scoreManager.Score,
+            difficultyManager.CurrentDifficulty,
+            correctAnswers,
+            currentRound);
 
         uiManager.DisplayResults(
             correctAnswers,
