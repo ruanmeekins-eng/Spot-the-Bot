@@ -61,43 +61,44 @@ public class GameManager : MonoBehaviour
     }
 
     private void NextRound()
-{
-    if (currentRound >= roundsThisGame)
     {
-        EndGame();
-        return;
+        if (currentRound >= roundsThisGame)
+        {
+            EndGame();
+            return;
+        }
+
+        if (!imageManager.SelectImagePair())
+        {
+            EndGame();
+            return;
+        }
+
+        currentRound++;
+
+    
+        wantsAI = Random.value < 0.5f;
+
+        uiManager.DisplayImages(
+            imageManager.LeftImage,
+            imageManager.RightImage);
+
+        uiManager.UpdateRound(
+            currentRound, roundsThisGame);
+
+        uiManager.DisplayRequest(wantsAI);
+        uiManager.ClearFeedback();
+        uiManager.ClearImageFeedback();
+        timerManager.ResetTimer();
+        uiManager.ClearTimer();
+
+
+        CurrentState = GameState.CharacterSpeaking;
+
+        uiManager.SetImageButtonsInteractable(false);
+
+        StartCoroutine(PlayCharacterDialogue());
     }
-
-    if (!imageManager.SelectImagePair())
-    {
-        EndGame();
-        return;
-    }
-
-    currentRound++;
-
-  
-    wantsAI = Random.value < 0.5f;
-
-    uiManager.DisplayImages(
-        imageManager.LeftImage,
-        imageManager.RightImage);
-
-    uiManager.UpdateRound(
-        currentRound, roundsThisGame);
-
-    uiManager.DisplayRequest(wantsAI);
-    uiManager.ClearFeedback();
-    timerManager.ResetTimer();
-    uiManager.ClearTimer();
-
-
-    CurrentState = GameState.CharacterSpeaking;
-
-    uiManager.SetImageButtonsInteractable(false);
-
-    StartCoroutine(PlayCharacterDialogue());
-}
 
     public void SelectLeftImage()
     {
@@ -124,6 +125,13 @@ public class GameManager : MonoBehaviour
         uiManager.SetImageButtonsInteractable(false);
 
         bool correct = selectedImageIsAI == wantsAI;
+        bool correctImageIsLeft = imageManager.IsLeftImageAI == wantsAI;
+        bool selectedLeft = selectedImageIsAI == imageManager.IsLeftImageAI;
+
+        uiManager.ShowImageFeedback(
+        correctImageIsLeft, selectedLeft);
+
+
         if (hapticManager != null)
         {
             if (correct)
@@ -239,6 +247,10 @@ public class GameManager : MonoBehaviour
         uiManager.UpdateTimer(0);
 
         uiManager.SetImageButtonsInteractable(false);
+
+        bool correctImageIsLeft = imageManager.IsLeftImageAI == wantsAI;
+
+        uiManager.ShowTimeoutFeedback(correctImageIsLeft);
 
         int points = scoreManager.IncorrectAnswer();
 

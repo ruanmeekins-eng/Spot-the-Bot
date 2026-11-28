@@ -20,6 +20,10 @@ public class UIManager : MonoBehaviour
     public Image leftImage;
     public Image rightImage;
 
+    [Header("Image Feedback")]
+    public Image leftImageBorder;
+    public Image rightImageBorder;
+
     [Header("Gameplay Buttons")]
     public Button leftImageButton;
     public Button rightImageButton;
@@ -103,12 +107,12 @@ public class UIManager : MonoBehaviour
         if (wantsAI)
         {
             requestText.text =
-                "Select the AI-generated image!";
+                "Select the AI generated image!";
         }
         else
         {
             requestText.text =
-                "Select the human-made image!";
+                "Select the human made image!";
         }
     }
 
@@ -165,7 +169,7 @@ public class UIManager : MonoBehaviour
 
     public void ShowTimeExpired(int points)
     {
-        feedbackText.text = "Time's Up" + points;
+        feedbackText.text = "Time's Up " + points;
         feedbackText.color = Color.red;
     }
 
@@ -243,7 +247,44 @@ public class UIManager : MonoBehaviour
 
         scoresText.text += "</mspace>";
     }
+    public void ShowImageFeedback(bool correctImageIsLeft,bool selectedLeft)
+    {
+        ClearImageFeedback();
 
+        // Highlight the correct image
+        Image correctBorder = correctImageIsLeft
+            ? leftImageBorder : rightImageBorder;
+
+        correctBorder.color = Color.green;
+        correctBorder.gameObject.SetActive(true);
+
+        // Highlight the incorrect selection
+        if (selectedLeft != correctImageIsLeft)
+        {
+            Image incorrectBorder = selectedLeft
+                ? leftImageBorder : rightImageBorder;
+
+            incorrectBorder.color = Color.red;
+            incorrectBorder.gameObject.SetActive(true);
+        }
+    }
+
+    public void ShowTimeoutFeedback(bool correctImageIsLeft)
+    {
+        ClearImageFeedback();
+
+        Image correctBorder = correctImageIsLeft
+            ? leftImageBorder : rightImageBorder;
+
+        correctBorder.color = Color.green;
+        correctBorder.gameObject.SetActive(true);
+    }
+
+    public void ClearImageFeedback()
+    {
+        leftImageBorder.gameObject.SetActive(false);
+        rightImageBorder.gameObject.SetActive(false);
+    }
 
 
 }
