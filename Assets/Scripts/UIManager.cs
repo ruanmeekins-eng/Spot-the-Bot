@@ -18,12 +18,14 @@ public class UIManager : MonoBehaviour
     [Header("Gameplay Buttons")]
     public Button leftImageButton;
     public Button rightImageButton;
-    public TMP_Text timerText;
+    
 
     [Header("Gameplay Text")]
     public TMP_Text roundText;
     public TMP_Text requestText;
     public TMP_Text feedbackText;
+    public TMP_Text timerText;
+    public TMP_Text scoreText;
 
     [Header("Results")]
     public TMP_Text resultsText;
@@ -101,16 +103,16 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void ShowFeedback(bool correct)
+    public void ShowFeedback(bool correct, int points)
     {
         if (correct)
         {
-            feedbackText.text = "Correct";
+            feedbackText.text = "Correct +" + points;
             feedbackText.color = Color.green;
         }
         else
         {
-            feedbackText.text = "Incorrect";
+            feedbackText.text = "Incorrect " + points;
             feedbackText.color = Color.red;
         }
     }
@@ -126,10 +128,11 @@ public class UIManager : MonoBehaviour
         rightImageButton.interactable = value;
     }
 
-    public void DisplayResults(int correct, int total)
+    public void DisplayResults(int correct, int total, int score)
     {
         resultsText.text =
-            "Correct Answers: " + correct + "/" + total;
+            "Correct Answers: " + correct + "/" + total +
+            "\nFinal Score: " + score;
     }
 
     // Display the remaining time
@@ -151,10 +154,15 @@ public class UIManager : MonoBehaviour
         timerText.color = Color.white;
     }   
 
-    public void ShowTimeExpired()
+    public void ShowTimeExpired(int points)
     {
-        feedbackText.text = "Time's Up!";
+        feedbackText.text = "Time's Up" + points;
         feedbackText.color = Color.red;
+    }
+
+    public void UpdateScore(int score)
+    {
+        scoreText.text = "Score: " + score;
     }
 
 

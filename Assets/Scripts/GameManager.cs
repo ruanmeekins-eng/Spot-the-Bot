@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public UIManager uiManager;
     public CharacterManager characterManager;
     public TimerManager timerManager;
+    public ScoreManager scoreManager;
 
     [Header("Game Settings")]
     public int totalRounds = 6;
@@ -32,6 +33,8 @@ public class GameManager : MonoBehaviour
         characterManager.StopDialogue();
         currentRound = 0;
         correctAnswers = 0;
+        scoreManager.ResetScore();
+        uiManager.UpdateScore(scoreManager.Score);
 
         imageManager.ResetImages();
 
@@ -103,7 +106,7 @@ public class GameManager : MonoBehaviour
     private void CheckAnswer(bool selectedImageIsAI)
     {
         if (CurrentState != GameState.Playing)
-        return;
+            return;
 
         CurrentState = GameState.ShowingFeedback;
 
@@ -115,17 +118,26 @@ public class GameManager : MonoBehaviour
 
         bool correct = selectedImageIsAI == wantsAI;
 
+        int points;
+
         if (correct)
         {
             correctAnswers++;
             correctAnswerSound.Play();
-            
+
+            points = scoreManager.CorrectAnswer(
+                timerManager.TimeRemaining,
+                timerManager.TotalTime);
         }
-        else{
+        else
+        {
+            points = scoreManager.IncorrectAnswer();
             incorrectAnswerSound.Play();
         }
 
-        uiManager.ShowFeedback(correct);
+        uiManager.UpdateScore(scoreManager.Score);
+
+        uiManager.ShowFeedback(correct, points);
 
         StartCoroutine(WaitForNextRound());
     }
@@ -141,13 +153,16 @@ public class GameManager : MonoBehaviour
     {
         CurrentState = GameState.GameOver;
 
+        timerManager.StopTimer();
+
         uiManager.SetImageButtonsInteractable(false);
 
         uiManager.DisplayResults(
-            correctAnswers, currentRound);
+            correctAnswers,
+            currentRound,
+            scoreManager.Score);
 
         uiManager.ShowResults();
-        timerManager.StopTimer();
     }
 
     public void ReturnToMainMenu()
@@ -189,10 +204,14 @@ public class GameManager : MonoBehaviour
 
         uiManager.SetImageButtonsInteractable(false);
 
-        uiManager.ShowTimeExpired();
+        int points = scoreManager.IncorrectAnswer();
+
+        uiManager.UpdateScore(scoreManager.Score);
+
+        uiManager.ShowTimeExpired(points);
 
         StartCoroutine(WaitForNextRound());
-    }
+    }   
 
 
 
