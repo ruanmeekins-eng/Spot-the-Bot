@@ -260,6 +260,7 @@ public class GameManager : MonoBehaviour
         uiManager.ShowTimeoutFeedback(correctImageIsLeft);
 
         int points = scoreManager.IncorrectAnswer();
+        incorrectAnswerSound.Play();
 
         uiManager.UpdateScore(scoreManager.Score);
 
