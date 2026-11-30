@@ -46,4 +46,4 @@ The goal is to achieve the highest score possible while developing AI literacy s
 
 ## Educational Purpose
 
-Spot the Bot was developed as a collaborative project between computer science and education students. Its purpose is to promote AI literacy, critical thinking, and awareness of AI-generated content through an engaging virtual reality experience. The game encourages players to recognize potential visual inconsistencies while understanding that visual clues alone cannot reliably determine whether an image is AI-generated.
+Spot the Bot was developed as a collaborative project between computer science and education students. Its purpose is to promote AI literacy, critical thinking, and awareness of AI generated content through an engaging virtual reality experience. The game encourages players to recognize potential visual inconsistencies while understanding that visual clues alone cannot reliably determine whether an image is AI generated.
