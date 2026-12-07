@@ -1,11 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[System.Serializable]
+public class ImagePair
+{
+    public string name;          // shows as the element label in the Inspector
+    public Sprite humanImage;
+    public Sprite aiImage;
+}
+
 public class ImageManager : MonoBehaviour
 {
-    [Header("Image Collections")]
-    public List<Sprite> humanImages = new List<Sprite>();
-    public List<Sprite> aiImages = new List<Sprite>();
+    [Header("Image Pairs")]
+    public List<ImagePair> imagePairs = new List<ImagePair>();
 
     private HashSet<int> usedIndexes = new HashSet<int>();
 
@@ -26,46 +33,39 @@ public class ImageManager : MonoBehaviour
 
     public bool SelectImagePair()
     {
-        if (humanImages.Count != aiImages.Count)
-        {
-            Debug.LogError("Image lists must be the same size!");
-            return false;
-        }
-
-        if (usedIndexes.Count >= humanImages.Count)
+        if (usedIndexes.Count >= imagePairs.Count)
         {
             return false;
         }
 
-        int index = Random.Range(0, humanImages.Count);
+        int index = Random.Range(0, imagePairs.Count);
 
         while (usedIndexes.Contains(index))
         {
-            index = Random.Range(0, humanImages.Count);
+            index = Random.Range(0, imagePairs.Count);
         }
-        
-        CurrentIndex = index;
 
+        CurrentIndex = index;
         usedIndexes.Add(index);
+
+        ImagePair pair = imagePairs[index];
+
+        if (pair.humanImage == null || pair.aiImage == null)
+        {
+            Debug.LogError("Image pair '" + pair.name + "' is missing a sprite!");
+            return false;
+        }
 
         IsLeftImageAI = Random.value < 0.5f;
 
-        if (IsLeftImageAI)
-        {
-            LeftImage = aiImages[index];
-            RightImage = humanImages[index];
-        }
-        else
-        {
-            LeftImage = humanImages[index];
-            RightImage = aiImages[index];
-        }
+        LeftImage = IsLeftImageAI ? pair.aiImage : pair.humanImage;
+        RightImage = IsLeftImageAI ? pair.humanImage : pair.aiImage;
 
         return true;
     }
 
     public int GetPairCount()
     {
-        return Mathf.Min(humanImages.Count, aiImages.Count);
+        return imagePairs.Count;
     }
 }
