@@ -15579,7 +15579,7 @@ MonoBehaviour:
   difficultyManager: {fileID: 1631046335}
   highScoreManager: {fileID: 682240808}
   hapticManager: {fileID: 1576428783}
-  totalRounds: 6
+  totalRounds: 10
   feedbackDuration: 2
   roundTime: 15
   correctAnswerSound: {fileID: 716772176}

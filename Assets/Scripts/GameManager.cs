@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
     public HapticManager hapticManager;
 
     [Header("Game Settings")]
-    public int totalRounds = 6;
+    public int totalRounds = 10;
     public float feedbackDuration = 2f;
     public float roundTime = 15f;
 
