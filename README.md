@@ -10,6 +10,9 @@ Carter Petersen and Ryan Meekins
 
 Spot the Bot is an educational virtual reality game designed to teach players how to distinguish between AI generated and human made images. The game takes place in a virtual classroom where a robot and a teacher guide players through an interactive image identification challenge.
 
+ ## Gameplay Video
+ https://www.youtube.com/watch?v=YQ-c1nLumwo&t=1s
+ 
 ## How to Play
 
 - Listen to the robot or teacher's request.
@@ -53,6 +56,3 @@ The goal is to achieve the highest score possible while developing AI literacy s
 ## Educational Purpose
 
 Spot the Bot was developed as a collaborative project between computer science and education students. Its purpose is to promote AI literacy, critical thinking, and awareness of AI generated content through an engaging virtual reality experience. The game encourages players to recognize potential visual inconsistencies while understanding that visual clues alone cannot reliably determine whether an image is AI generated.
-
- ## Gameplay Video
- https://www.youtube.com/watch?v=YQ-c1nLumwo&t=1s
